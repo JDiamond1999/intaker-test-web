@@ -111,6 +111,7 @@ export interface BoardTaskDto {
   title: string;
   assigneeId: string | null;
   assigneeName: string | null;
+  commentCount: number;
 }
 
 export interface SprintBoardDto {
@@ -213,6 +214,53 @@ export async function updateTaskStatus(
   await apiRequest<void>(`/api/Tasks/${taskId}/status`, {
     method: "PATCH",
     body: JSON.stringify({ status }),
+  });
+}
+
+// --- Comment types ---
+
+export interface CommentDto {
+  id: string;
+  body: string;
+  authorId: string;
+  authorName: string | null;
+  createdAtUtc: string;
+  updatedAtUtc: string | null;
+}
+
+// --- Comment endpoints ---
+
+export async function getTaskComments(taskId: string): Promise<CommentDto[]> {
+  return apiRequest<CommentDto[]>(`/api/Tasks/${taskId}/comments`);
+}
+
+export async function addComment(
+  taskId: string,
+  body: string
+): Promise<CommentDto> {
+  return apiRequest<CommentDto>(`/api/Tasks/${taskId}/comments`, {
+    method: "POST",
+    body: JSON.stringify({ body }),
+  });
+}
+
+export async function editComment(
+  taskId: string,
+  commentId: string,
+  body: string
+): Promise<CommentDto> {
+  return apiRequest<CommentDto>(`/api/Tasks/${taskId}/comments/${commentId}`, {
+    method: "PUT",
+    body: JSON.stringify({ body }),
+  });
+}
+
+export async function deleteComment(
+  taskId: string,
+  commentId: string
+): Promise<void> {
+  await apiRequest<void>(`/api/Tasks/${taskId}/comments/${commentId}`, {
+    method: "DELETE",
   });
 }
 
