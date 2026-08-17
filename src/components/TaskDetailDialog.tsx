@@ -41,6 +41,7 @@ import {
   type ErrorResponse,
 } from "@/lib/api";
 import { useToast } from "@/hooks/use-toast";
+import { TaskComments } from "@/components/TaskComments";
 
 function getInitials(name: string | null): string {
   if (!name) return "?";
@@ -291,6 +292,8 @@ export function TaskDetailDialog({
                   </div>
                 )}
               </div>
+
+              <TaskComments taskId={task.id} onCommentsChanged={onUpdated} />
             </div>
             <DialogFooter className="gap-2 sm:gap-0">
               <AlertDialog>
